@@ -1,0 +1,27 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: rikkeipay-prompt-registry
+
+langfuse:
+  host: ${LANGFUSE_HOST:http://localhost:3000}
+  public-key: ${LANGFUSE_PUBLIC_KEY:pk-lf-local}
+  secret-key: ${LANGFUSE_SECRET_KEY:sk-lf-local-secret}
+  cache:
+    ttl-seconds: 60           # Cache TTL in seconds (60s)
+    max-entries: 500          # Maximum cached prompts in RAM
+  network:
+    timeout-ms: 3000          # Network timeout for Langfuse API call (3s)
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics
+
+logging:
+  level:
+    root: INFO
+    com.bai04: DEBUG
